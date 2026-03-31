@@ -1,93 +1,52 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html>
 <head>
-  <title>ESP32 Monitoring</title>
+  <title>ESP32 FUTURE DASHBOARD</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Poppins&display=swap" rel="stylesheet">
+
+  <!-- STYLE -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<h1>📡 ESP32 Monitoring Dashboard</h1>
+<h1>⚡ ESP32 FUTURE DASHBOARD</h1>
 
 <div class="controls">
-  <button onclick="startLogging()">START</button>
-  <button onclick="stopLogging()">STOP</button>
-
-  Interval (ms):
+  <button onclick="startLogging()">▶ START</button>
+  <button onclick="stopLogging()">⏹ STOP</button>
   <input type="number" id="interval" value="5000">
 </div>
 
 <div class="cards">
-  <div class="card">LM35: <span id="lm35">-</span> °C</div>
-  <div class="card">AHT20: <span id="aht">-</span> °C</div>
-  <div class="card">Humidity: <span id="hum">-</span> %</div>
-  <div class="card">Pressure: <span id="press">-</span> hPa</div>
+  <div class="card glow">🌡 LM35 <span id="lm35">--</span>°C</div>
+  <div class="card glow">🔥 AHT20 <span id="aht">--</span>°C</div>
+  <div class="card glow">💧 HUM <span id="hum">--</span>%</div>
+  <div class="card glow">📊 PRESS <span id="press">--</span>hPa</div>
 </div>
 
-<h2>📊 Grafik</h2>
-<canvas id="chart"></canvas>
-
-<h2>📋 Tabel Data</h2>
-<table>
-  <thead>
-    <tr>
-      <th>Time</th>
-      <th>LM35</th>
-      <th>AHT20</th>
-      <th>Humidity</th>
-      <th>Pressure</th>
-    </tr>
-  </thead>
-  <tbody id="table"></tbody>
-</table>
-
-<div id="alert"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script type="module" src="firebase.js"></script>
-<script src="app.js"></script>
-
-</body>
-<!DOCTYPE html>
-<html>
-<head>
-  <title>ESP32 Monitoring</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<h1>📡 ESP32 Monitoring Dashboard</h1>
-
-<div class="controls">
-  <button onclick="startLogging()">START</button>
-  <button onclick="stopLogging()">STOP</button>
-
-  Interval (ms):
-  <input type="number" id="interval" value="5000">
+<div class="chart-box">
+  <canvas id="chart"></canvas>
 </div>
 
-<div class="cards">
-  <div class="card">LM35: <span id="lm35">-</span> °C</div>
-  <div class="card">AHT20: <span id="aht">-</span> °C</div>
-  <div class="card">Humidity: <span id="hum">-</span> %</div>
-  <div class="card">Pressure: <span id="press">-</span> hPa</div>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>TIME</th>
+        <th>LM35</th>
+        <th>AHT</th>
+        <th>HUM</th>
+        <th>PRESS</th>
+      </tr>
+    </thead>
+    <tbody id="table"></tbody>
+  </table>
 </div>
-
-<h2>📊 Grafik</h2>
-<canvas id="chart"></canvas>
-
-<h2>📋 Tabel Data</h2>
-<table>
-  <thead>
-    <tr>
-      <th>Time</th>
-      <th>LM35</th>
-      <th>AHT20</th>
-      <th>Humidity</th>
-      <th>Pressure</th>
-    </tr>
-  </thead>
-  <tbody id="table"></tbody>
-</table>
 
 <div id="alert"></div>
 
